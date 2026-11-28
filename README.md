@@ -95,6 +95,7 @@ A few things currently taking up space on my computer and in my head.
 | **Local Desktop Assistant** | A privacy-first personal assistant that runs locally, with voice interaction and desktop automation. |
 | **WeDei** | A mobile application designed to help people discover the Costa degli Dei, from beaches and local events to personalized itineraries. |
 | **Software Explorer** | An experimental tool to make unfamiliar codebases easier to understand through interactive 3D graphs and AI. |
+| **ClearCode** | A local tool for exploring unfamiliar projects through interactive 3D graphs, operation flows, and exportable guides. |
 
 ## Things I built
 

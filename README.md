@@ -1,5 +1,7 @@
 
-# Hey, I'm Saverio.
+<p align="center">
+  <img src="./assets/banner.svg" alt="Profile banner" width="100%" />
+</p>
 
 Computer Engineering graduate based in Italy.
 

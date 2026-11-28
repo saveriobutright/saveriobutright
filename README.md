@@ -28,6 +28,10 @@ I'm particularly interested in backend development, artificial intelligence, and
 ![HTML5](https://img.shields.io/badge/HTML5-161616?style=flat-square&logo=html5&logoColor=white)
 ![CSS3](https://img.shields.io/badge/CSS3-161616?style=flat-square&logo=css&logoColor=white)
 
+## Most used languages
+
+![Most used languages](https://github-readme-stats.vercel.app/api/top-langs/?username=saveriobutright&layout=donut&theme=transparent&langs_count=10&hide_border=true)
+
 ### Backend Development
 
 ![Spring Boot](https://img.shields.io/badge/Spring_Boot-161616?style=flat-square&logo=springboot&logoColor=white)

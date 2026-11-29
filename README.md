@@ -109,7 +109,7 @@ Some projects I've worked on, both at university and in my own time. Each of the
 | **WeSport** | A full-stack platform for discovering, organizing and participating in sports events. | Java, Spring Boot, Angular, PostgreSQL, Docker, Keycloak |
 | **FocusQuest** | An Android application that makes studying more engaging through gamification, location-based sessions and smartphone sensors. | Flutter, Dart, Riverpod, SQLite |
 | **Neural Network Lab** | An exploration of neural networks from scratch, implementing forward propagation, backpropagation and optimization algorithms without relying on deep learning frameworks. | Python, NumPy |
-| **JobFinder** | A backend project focused on collecting, processing and ranking job opportunities through external data sources. | Java, PostgreSQL, Docker, Testcontainers |
+| **JobRadar** | A backend project focused on collecting, processing and ranking job opportunities through external data sources. | Java, PostgreSQL, Docker, Testcontainers |
 | **FMA Music Classification** | A machine learning project exploring music genre classification, dimensionality reduction and dataset balancing using the Free Music Archive dataset. | Python, scikit-learn, Pandas, NumPy |
 
 ## GitHub Stats

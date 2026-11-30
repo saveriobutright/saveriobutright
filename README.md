@@ -114,7 +114,7 @@ Some projects I've worked on, both at university and in my own time. Each of the
 
 ## GitHub Stats
 
-[![GitHub Streak](https://github-readme-streak-stats.herokuapp.com?user=saveriobutright&theme=tokyonight-duo)](https://git.io/streak-stats)
+[![GitHub Streak](https://streak-stats.demolab.com?user=saveriobutright&theme=tokyonight-duo)](https://streak-stats.demolab.com/demo/)
 
 ## Currently exploring
 

@@ -1,24 +1,54 @@
-
 <p align="center">
   <img src="./assets/banner.svg" alt="Profile banner" width="100%" />
 </p>
 
-Computer Engineering graduate based in Italy.
+# Hey, I'm Saverio.
 
-I like building software, understanding how things work under the hood, and figuring out how to make complicated things a little simpler.
+I studied Computer Engineering at the University of Calabria. I'm based in Italy and interested in backend development, AI, and software architecture.
 
-I'm particularly interested in backend development, artificial intelligence, and software architecture. Most of my personal projects start with a problem I've encountered myself.
+Most of my personal projects start with a problem I've run into myself. I like figuring out how things work under the hood and making them a little easier to use or understand.
+
+[Connect with me on LinkedIn](https://www.linkedin.com/in/saverio-polito)
+
+## Featured projects
+
+- **[JobRadar](https://github.com/saveriobutright/JobRadar)** collects job listings, deduplicates them in PostgreSQL, and shows what contributed to each relevance score. The README includes a Docker quick start and a worked scoring example.  
+  *Java, Spring Boot, PostgreSQL, Docker, Testcontainers*
+- **[WeSport](https://github.com/saveriobutright/WeSport)** lets people discover, organize, and join amateur sports events. The backend uses Keycloak for authentication and roles, and locks the event row when someone joins to prevent overbooking.  
+  *Java, Spring Boot, Angular, PostgreSQL, Docker, Keycloak*
+- **[Neural Network Lab](https://github.com/saveriobutright/numpy-neural-network-lab)** is where I work through how neural networks learn by implementing forward propagation, backpropagation, and optimizers from scratch. I use numerical gradient checks to verify the implementation.  
+  *Python, NumPy*
 
 ## A little about me
 
-- Got my degree in Computer Engineering at the University of Calabria in December 2026.
-- Research internship at CNR–ICAR, working on multimodal datasets and AI-powered data pipelines.
-- I enjoy experimenting with new technologies, especially when there's something useful to build with them.
-- I care about clean code, privacy, and software that makes sense to the people using it.
+I completed a research internship at CNR–ICAR, where I worked on a pipeline that combines news, weather data, satellite imagery, and LLM-generated insights into a multimodal dataset of emergency events.
+
+I care about keeping code readable and paying attention to what data an application actually needs. I enjoy trying new tools when there's a concrete problem to solve.
+
+## Other projects I've worked on
+
+| Project | What I worked on | Stack |
+| :--- | :--- | :--- |
+| **Multimodal Data Pipeline** | Combined weather, news, satellite imagery, and LLM-generated insights for a research dataset developed with CNR–ICAR. | Python, PyTorch, Transformers, pandas |
+| [**FocusQuest**](https://github.com/saveriobutright/FocusQuest) | Built an Android study app with location-based sessions and a bonus for keeping the phone face down. | Flutter, Dart, Riverpod, SQLite |
+| [**Spotify Review Sentiment Analysis**](https://github.com/saveriobutright/Spotify-Review-Sentiment-Analysis) | Built a review data pipeline and a Streamlit dashboard, and evaluated a sentiment classifier against a majority-class baseline. | Python, pandas, scikit-learn, Streamlit |
+| **FMA Music Classification** | Explored how dimensionality reduction and class balancing affect music genre classification on the Free Music Archive dataset. | Python, scikit-learn, pandas, NumPy |
+
+## What I'm building
+
+- **Local Desktop Assistant** · A privacy-first assistant that runs locally, with voice interaction and desktop automation.
+- **WeDei** · A mobile guide to the Costa degli Dei with beaches, local events, and personalized itineraries.
+- **Software Explorer** · An experiment in using AI and interactive 3D graphs to make unfamiliar codebases easier to understand.
+- **[ClearCode](https://github.com/saveriobutright/ClearCode)** · A local tool for exploring codebases through interactive 3D graphs, operation flows, and exportable guides.
 
 ## What I work with
 
-**Languages**
+I mainly use Java and Spring Boot for backend work, and Python for data and AI projects. My web and mobile projects use Angular and Flutter.
+
+<details>
+<summary>See languages, frameworks, and tools</summary>
+
+### Languages
 
 ![Java](https://img.shields.io/badge/Java-161616?style=flat-square&logo=openjdk&logoColor=white)
 ![Python](https://img.shields.io/badge/Python-161616?style=flat-square&logo=python&logoColor=white)
@@ -26,13 +56,9 @@ I'm particularly interested in backend development, artificial intelligence, and
 ![TypeScript](https://img.shields.io/badge/TypeScript-161616?style=flat-square&logo=typescript&logoColor=white)
 ![JavaScript](https://img.shields.io/badge/JavaScript-161616?style=flat-square&logo=javascript&logoColor=white)
 ![Dart](https://img.shields.io/badge/Dart-161616?style=flat-square&logo=dart&logoColor=white)
-![SQL](https://img.shields.io/badge/SQL-161616?style=flat-square&logoColor=white)
+![SQL](https://img.shields.io/badge/SQL-161616?style=flat-square&logo=postgresql&logoColor=white)
 ![HTML5](https://img.shields.io/badge/HTML5-161616?style=flat-square&logo=html5&logoColor=white)
 ![CSS3](https://img.shields.io/badge/CSS3-161616?style=flat-square&logo=css&logoColor=white)
-
-## Most used languages
-
-![Most used languages](https://github-readme-stats.vercel.app/api/top-langs/?username=saveriobutright&layout=donut&theme=transparent&langs_count=10&hide_border=true)
 
 ### Backend Development
 
@@ -88,45 +114,21 @@ I'm particularly interested in backend development, artificial intelligence, and
 ![npm](https://img.shields.io/badge/npm-161616?style=flat-square&logo=npm&logoColor=white)
 ![LaTeX](https://img.shields.io/badge/LaTeX-161616?style=flat-square&logo=latex&logoColor=white)
 
-## Things I'm building
+</details>
 
-A few things currently taking up space on my computer and in my head.
+## Currently exploring
 
-| Project | What it's about |
-| :--- | :--- |
-| **Local Desktop Assistant** | A privacy-first personal assistant that runs locally, with voice interaction and desktop automation. |
-| **WeDei** | A mobile application designed to help people discover the Costa degli Dei, from beaches and local events to personalized itineraries. |
-| **Software Explorer** | An experimental tool to make unfamiliar codebases easier to understand through interactive 3D graphs and AI. |
-| **ClearCode** | A local tool for exploring unfamiliar projects through interactive 3D graphs, operation flows, and exportable guides. |
-
-## Things I built
-
-Some projects I've worked on, both at university and in my own time. Each of them taught me something different.
-
-| Project | What it's about | Tech stack |
-| :--- | :--- | :--- |
-| **Multimodal Data Pipeline** | Research project developed in collaboration with CNR–ICAR to build a multimodal dataset of disaster events, combining news, weather data, satellite imagery and LLM-generated insights. | Python, PyTorch, Transformers, Pandas |
-| **WeSport** | A full-stack platform for discovering, organizing and participating in sports events. | Java, Spring Boot, Angular, PostgreSQL, Docker, Keycloak |
-| **FocusQuest** | An Android application that makes studying more engaging through gamification, location-based sessions and smartphone sensors. | Flutter, Dart, Riverpod, SQLite |
-| **Neural Network Lab** | An exploration of neural networks from scratch, implementing forward propagation, backpropagation and optimization algorithms without relying on deep learning frameworks. | Python, NumPy |
-| **JobRadar** | A backend project focused on collecting, processing and ranking job opportunities through external data sources. | Java, PostgreSQL, Docker, Testcontainers |
-| **FMA Music Classification** | A machine learning project exploring music genre classification, dimensionality reduction and dataset balancing using the Free Music Archive dataset. | Python, scikit-learn, Pandas, NumPy |
+- AI assistants that run locally and keep user data on the device.
+- Ways to visualize software architecture and understand unfamiliar codebases.
+- Data pipelines that combine text, imagery, and structured records.
+- How to keep applications lightweight and code easier to maintain and extend.
 
 ## GitHub Stats
 
 [![GitHub Streak](https://streak-stats.demolab.com?user=saveriobutright&theme=tokyonight-duo)](https://streak-stats.demolab.com/demo/)
 
-## Currently exploring
-
-- Local AI and intelligent agents
-- Software architecture and code visualization
-- Data engineering and multimodal systems
-- Building lightweight, privacy-conscious applications
-- Writing software that is easier to understand, maintain and extend
+![Most used languages](https://github-readme-stats.vercel.app/api/top-langs/?username=saveriobutright&layout=donut&theme=transparent&langs_count=10&hide_border=true)
 
 ---
 
-*There's always something new to learn, something to improve, and probably something in my code that needs refactoring.*
-
-Thanks for stopping by.
-
+Thanks for stopping by. If you've built something similar, I'd love to hear what you learned along the way.

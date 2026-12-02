@@ -2,48 +2,53 @@
 
 **Engineering case study · Python data pipeline · CNR–ICAR research internship**
 
-I implemented the full Python pipeline for DisasterChain during my research internship at CNR–ICAR. The research team defined the requirements and supervised the work. I turned those requirements into a workflow that builds a multimodal disaster dataset from source catalogs and external services.
+I developed the primary Python codebase for DisasterChain and ran the data generation pipeline during my research internship at CNR–ICAR. The research team defined the methodology and supervised the work. The public dataset card reports coverage of **over 1,400 disaster events**.
 
 [Pipeline repository](https://github.com/Franco7Scala/DisasterChain) · [Published dataset](https://huggingface.co/datasets/Franco7Scala/DisasterChain)
 
-## The problem
+## How the pipeline joins the data
 
-A disaster catalog gives you an event ID, a date, and a location. Weather data, satellite imagery, and news reports live in separate systems with different formats and uneven coverage. The pipeline has to decide which material belongs to each event and record where it came from.
+EM-DAT supplies the event identity and reported impacts. Using that ID as the common key, the pipeline resolves a geographic reference and gathers weather, satellite, and documentary data. Weather and satellite records share a **21-day index** from ten days before to ten days after the event. The satellite search uses a roughly **20 × 20 km area** centered on the resolved location. This area defines what to retrieve. The actual extent of the disaster may differ.
 
 ```mermaid
 flowchart TD
-    catalog["EM-DAT and GDIS"] --> event["Event IDs and geocoding"]
-    event --> weather["Weather time series"]
-    event --> satellite["Satellite products"]
-    event --> news["News retrieval and filtering"]
+    catalog["EM-DAT and geographic sources"] --> event["Event ID, date, and coordinates"]
+    event --> weather["Weather series"]
+    event --> satellite["Satellite acquisitions"]
+    event --> news["Event-specific reporting"]
     news --> narrative["Summaries and causal-chain steps"]
-    weather --> release["Event JSON and image files"]
-    satellite --> release
-    narrative --> release
+    weather --> export["Event JSON and imagery package"]
+    satellite --> export
+    narrative --> export
 ```
 
-## Filtering evidence before generating summaries
+[Pipeline overview](https://github.com/Franco7Scala/DisasterChain/blob/545b3392ab4fb1a5675319d6db55d43061abc282/README.md) · [Temporal alignment and imagery schema](https://github.com/Franco7Scala/DisasterChain/blob/545b3392ab4fb1a5675319d6db55d43061abc282/docs/final_release_dataset.md#L65-L112)
 
-Two floods in the same country can produce similar headlines. If both sets of articles reach the model, the summary can mix details from different events. I implemented two checks before generation:
+## Filtering evidence before generation
 
-1. **Score candidate articles.** Compare the title, text, and publication date with the event’s location, date, and hazard type. Apply source-specific thresholds, retain the reasons and penalties behind the score, and rank the selected articles by confidence and relevance.
-2. **Check the model’s input separately.** The summary stage applies stricter checks for place, hazard, and timing. It limits how much article text reaches the model and records how many articles were retrieved, selected, and usable.
+Two floods in the same country can produce similar headlines. Passing both sets of articles to a language model can mix their locations or impacts. The news stage scores candidates against the event’s location, date, and hazard, then applies source-specific thresholds. The summary stage applies a stricter check before selecting text for the prompt.
 
-The trade-off is coverage. When local reporting is sparse, tighter matching can leave too little evidence for a summary. The export can leave the summary text unavailable while retaining its validation status and news coverage metrics. Causal steps are generated separately, and their supporting quotes are checked against the selected evidence. Quote matching checks whether an excerpt appears in the source material. Establishing causality requires further review.
+```mermaid
+flowchart TD
+    candidates["Candidate articles"] --> score["Score and rank against event metadata"]
+    score --> gate{"Passes the summary input checks?"}
+    gate -->|Yes| context["Eligible for the summary prompt"]
+    gate -->|No| reject["Excluded from the summary prompt"]
+    context --> summary["Generate and validate the summary"]
+```
 
-[Article scoring](https://github.com/Franco7Scala/DisasterChain/blob/545b3392ab4fb1a5675319d6db55d43061abc282/src/support/news_engine.py#L1298-L1342) · [Summary input filtering](https://github.com/Franco7Scala/DisasterChain/blob/545b3392ab4fb1a5675319d6db55d43061abc282/src/support/event_news_summary.py#L602-L647) · [Release schema](https://github.com/Franco7Scala/DisasterChain/blob/545b3392ab4fb1a5675319d6db55d43061abc282/docs/final_release_dataset.md#L121-L159)
+Stricter matching trades coverage for relevance. The release preserves how many articles were retrieved, selected, and usable for each generation stage. When evidence is insufficient, the export can omit the summary text and keep its status. The public causal-chain implementation also checks supporting quotes against the selected news text and drops steps whose quotes fail the check. A matched quote establishes textual support. A causal claim still requires its own evaluation.
 
-## Inspect a published output
+[Article scoring](https://github.com/Franco7Scala/DisasterChain/blob/545b3392ab4fb1a5675319d6db55d43061abc282/src/support/news_engine.py#L1298-L1342) · [Summary input checks](https://github.com/Franco7Scala/DisasterChain/blob/545b3392ab4fb1a5675319d6db55d43061abc282/src/support/event_news_summary.py#L602-L647) · [Quote validation](https://github.com/Franco7Scala/DisasterChain/blob/545b3392ab4fb1a5675319d6db55d43061abc282/src/support/event_news_summary.py#L979-L1009)
 
-The dataset card reports **over 1,400 events**. The release organizes event metadata by ID and packages the imagery separately.
+## What the export preserves
 
-| Record fields | What you can inspect |
+| Situation | How it is represented |
 | --- | --- |
-| `disaster_id`, `event_date`, `position_source` | The event identifier, recorded date, and origin of its coordinates. |
-| `weather_data`, `satellite_data` | Daily weather values, imagery availability, and file references. |
-| `news_data.search_metadata` | Retained article references and separate coverage metrics for the summary and causal-chain inputs. |
-| `summary`, `causal_chain` | Generated text, supporting excerpts where applicable, and saved processing metadata. |
+| An impact value is unavailable | The export records it as unavailable and preserves measured zeros. |
+| A satellite has no acquisition for a day | The day remains in the index with a `no_scene` status. |
+| An image is included in the release | The event record references its file. The package manifest records size and SHA-256 for integrity checks. |
 
-For a concrete output, event `2014-0392-IND` has a Sentinel‑1 SAR acquisition dated **19 October 2014**, available as a PNG preview and a GeoTIFF. Its folder also includes the 2020 WorldCover reference layer. The acquisition date describes the image. The event date is recorded separately in the JSON.
+For a concrete example, event **`2014-0392-IND`** includes a Sentinel-1 SAR acquisition dated **19 October 2014**, available as a PNG preview and a GeoTIFF. Its folder also includes the 2020 WorldCover reference layer. The date in the image filename refers to the acquisition. The event date is stored separately.
 
-[Event imagery](https://huggingface.co/datasets/Franco7Scala/DisasterChain/tree/main/images/2014-0392-IND) · [Sentinel‑1 files](https://huggingface.co/datasets/Franco7Scala/DisasterChain/tree/main/images/2014-0392-IND/sentinel_1_sar) · [Published event JSON](https://huggingface.co/datasets/Franco7Scala/DisasterChain/blob/main/main.json)
+[Export format and manifest](https://github.com/Franco7Scala/DisasterChain/blob/545b3392ab4fb1a5675319d6db55d43061abc282/docs/final_release_dataset.md#L19-L43) · [Sentinel-1 files](https://huggingface.co/datasets/Franco7Scala/DisasterChain/tree/main/images/2014-0392-IND/sentinel_1_sar) · [Published event JSON](https://huggingface.co/datasets/Franco7Scala/DisasterChain/blob/main/main.json)

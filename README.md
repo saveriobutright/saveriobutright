@@ -16,7 +16,7 @@ During my research internship at CNR–ICAR, I implemented the full Python pipel
 
 I implemented the full Python pipeline for this CNR–ICAR research project. It links EM-DAT and GDIS records, resolves event locations, and combines weather data, news, and satellite imagery into a multimodal dataset.
 
-[Pipeline repository](https://github.com/Franco7Scala/DisasterChain) · [Published dataset](https://huggingface.co/datasets/Franco7Scala/DisasterChain)
+[Engineering case study](./disasterchain-case-study.md) · [Pipeline repository](https://github.com/Franco7Scala/DisasterChain) · [Published dataset](https://huggingface.co/datasets/Franco7Scala/DisasterChain)
 
 ### JobRadar · Job Listing Pipeline
 

@@ -4,46 +4,53 @@
 
 # Hey, I'm Saverio.
 
-I studied Computer Engineering at the University of Calabria. I'm based in Italy and interested in backend development, AI, and software architecture.
+I build backend applications with Java, Spring Boot, and PostgreSQL, and data pipelines with Python.
 
-Most of my personal projects start with a problem I've run into myself. I like figuring out how things work under the hood and making them a little easier to use or understand.
+During my research internship at CNR–ICAR, I implemented the full Python pipeline for DisasterChain under the supervision of the research team.
 
 [Connect with me on LinkedIn](https://www.linkedin.com/in/saverio-polito)
 
 ## Featured projects
 
-- **[JobRadar](https://github.com/saveriobutright/JobRadar)** collects job listings, deduplicates them in PostgreSQL, and shows what contributed to each relevance score. The README includes a Docker quick start and a worked scoring example.  
-  *Java, Spring Boot, PostgreSQL, Docker, Testcontainers*
-- **[WeSport](https://github.com/saveriobutright/WeSport)** lets people discover, organize, and join amateur sports events. The backend uses Keycloak for authentication and roles, and locks the event row when someone joins to prevent overbooking.  
-  *Java, Spring Boot, Angular, PostgreSQL, Docker, Keycloak*
-- **[Neural Network Lab](https://github.com/saveriobutright/numpy-neural-network-lab)** is where I work through how neural networks learn by implementing forward propagation, backpropagation, and optimizers from scratch. I use numerical gradient checks to verify the implementation.  
-  *Python, NumPy*
+### DisasterChain · Multimodal Data Pipeline
 
-## A little about me
+I implemented the full Python pipeline for this CNR–ICAR research project. It links EM-DAT and GDIS records, resolves event locations, and combines weather data, news, and satellite imagery into a multimodal dataset.
 
-I completed a research internship at CNR–ICAR, where I worked on a pipeline that combines news, weather data, satellite imagery, and LLM-generated insights into a multimodal dataset of emergency events.
+[Pipeline repository](https://github.com/Franco7Scala/DisasterChain) · [Published dataset](https://huggingface.co/datasets/Franco7Scala/DisasterChain)
 
-I care about keeping code readable and paying attention to what data an application actually needs. I enjoy trying new tools when there's a concrete problem to solve.
+### JobRadar · Job Listing Pipeline
 
-## Other projects I've worked on
+I built a backend that imports job listings from an API, deduplicates them in PostgreSQL, and shows why each listing received its relevance score. The project includes integration tests against PostgreSQL using Testcontainers.
+
+[Repository](https://github.com/saveriobutright/JobRadar) · [Docker quick start](https://github.com/saveriobutright/JobRadar#quick-start)
+
+### WeSport · Sports Events Platform
+
+I built the backend for creating and joining amateur sports events, with authentication and roles handled by Keycloak. A PostgreSQL integration test verifies that when two people try to join an event with one spot left, only one registration succeeds.
+
+[Repository](https://github.com/saveriobutright/WeSport) · [Concurrency test](https://github.com/saveriobutright/WeSport/pull/3)
+
+## About me
+
+I studied Computer Engineering at the University of Calabria and completed a research internship at CNR–ICAR. Most of my personal projects start with a problem I’ve run into myself. I like figuring out how software works under the hood and making it easier to understand, run, and maintain.
+
+## Other projects
 
 | Project | What I worked on | Stack |
 | :--- | :--- | :--- |
-| **Multimodal Data Pipeline** | Combined weather, news, satellite imagery, and LLM-generated insights for a research dataset developed with CNR–ICAR. | Python, PyTorch, Transformers, pandas |
+| [**Neural Network Lab**](https://github.com/saveriobutright/numpy-neural-network-lab) | Implemented neural network components from scratch and verified backpropagation with numerical gradient checks. | Python, NumPy |
 | [**FocusQuest**](https://github.com/saveriobutright/FocusQuest) | Built an Android study app with location-based sessions and a bonus for keeping the phone face down. | Flutter, Dart, Riverpod, SQLite |
 | [**Spotify Review Sentiment Analysis**](https://github.com/saveriobutright/Spotify-Review-Sentiment-Analysis) | Built a review data pipeline and a Streamlit dashboard, and evaluated a sentiment classifier against a majority-class baseline. | Python, pandas, scikit-learn, Streamlit |
-| **FMA Music Classification** | Explored how dimensionality reduction and class balancing affect music genre classification on the Free Music Archive dataset. | Python, scikit-learn, pandas, NumPy |
 
-## What I'm building
+## Current work
 
-- **Local Desktop Assistant** · A privacy-first assistant that runs locally, with voice interaction and desktop automation.
+- **[ClearCode](https://github.com/saveriobutright/ClearCode)** · A local tool for understanding unfamiliar codebases through interactive 3D graphs, operation flows, and exportable guides.
+- **SAV** · A local personal assistant with voice interaction and desktop automation.
 - **WeDei** · A mobile guide to the Costa degli Dei with beaches, local events, and personalized itineraries.
-- **Software Explorer** · An experiment in using AI and interactive 3D graphs to make unfamiliar codebases easier to understand.
-- **[ClearCode](https://github.com/saveriobutright/ClearCode)** · A local tool for exploring codebases through interactive 3D graphs, operation flows, and exportable guides.
 
-## What I work with
+## Toolkit
 
-I mainly use Java and Spring Boot for backend work, and Python for data and AI projects. My web and mobile projects use Angular and Flutter.
+**Java · Spring Boot · PostgreSQL · Python · Docker · Testcontainers**
 
 <details>
 <summary>See languages, frameworks, and tools</summary>

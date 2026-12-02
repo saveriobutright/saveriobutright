@@ -6,7 +6,7 @@
 
 I build backend applications with Java, Spring Boot, and PostgreSQL, and data pipelines with Python.
 
-During my research internship at CNR–ICAR, I implemented the full Python pipeline for DisasterChain under the supervision of the research team.
+At CNR–ICAR, I developed the primary Python codebase for DisasterChain and ran the pipeline that generated the multimodal disaster dataset.
 
 [Connect with me on LinkedIn](https://www.linkedin.com/in/saverio-polito)
 
@@ -14,7 +14,7 @@ During my research internship at CNR–ICAR, I implemented the full Python pipel
 
 ### DisasterChain · Multimodal Data Pipeline
 
-I implemented the full Python pipeline for this CNR–ICAR research project. It links EM-DAT and GDIS records, resolves event locations, and combines weather data, news, and satellite imagery into a multimodal dataset.
+I developed the primary Python codebase and ran the data generation pipeline for this CNR–ICAR research project. It aligns weather and satellite data by event and date, filters news before generating summaries, and packages the results as an event-indexed dataset covering over 1,400 disasters.
 
 [Engineering case study](./disasterchain-case-study.md) · [Pipeline repository](https://github.com/Franco7Scala/DisasterChain) · [Published dataset](https://huggingface.co/datasets/Franco7Scala/DisasterChain)
 
